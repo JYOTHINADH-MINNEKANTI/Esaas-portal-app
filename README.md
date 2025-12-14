@@ -5,6 +5,7 @@ npm install
 npm run build:portal
 
 ## dev Execute
+npm run portal (Recommended for local)
 npm run portal:local
 npm run portal:dev
 npm run portal:test
