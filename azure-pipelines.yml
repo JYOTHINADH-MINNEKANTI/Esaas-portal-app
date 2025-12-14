@@ -1,0 +1,90 @@
+trigger:
+- develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  NODE_VERSION: '20.x'
+  DOCKER_REGISTRY_SERVICE_CONNECTION: 'Azure-Container-Registry'
+  IMAGE_NAME: 'rm-portal-workspace'
+  CONTAINER_REGISTRY: 'emerald'
+
+parameters:
+  - name: ENV
+    displayName: 'ENVIRONMENT'
+    type: string
+    default: dev
+    values:
+      - dev
+      - test
+      - uat
+
+name: ${{ parameters.ENV }}_$(Year:yyyy).$(Month).$(DayOfMonth)$(Rev:.r)
+
+stages:
+- stage: Build
+  jobs:
+  - job: Build
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '20.x'
+      displayName: 'Node.js Version'
+
+    - script: |
+        npm install
+      displayName: 'Install Node.js'
+
+    - script: |
+        npm install -g @angular/cli
+      displayName: 'Install Angular CLI'
+
+    - script: npm run build:portal:${{ parameters.ENV }}
+      displayName: 'Build portal Angular app'
+
+    # - task: Docker@2
+    #   inputs:
+    #     containerRegistry: '$(DOCKER_REGISTRY_SERVICE_CONNECTION)'
+    #     repository: '$(CONTAINER_REGISTRY)/$(IMAGE_NAME)'
+    #     command: 'buildAndPush'
+    #     Dockerfile: '**/Dockerfile'
+    #     tags: |
+    #       $(Build.BuildId)
+
+    - task: PublishPipelineArtifact@1
+      inputs:
+        targetPath: '$(Build.SourcesDirectory)'
+        artifact: '$(Build.DefinitionName).$(Build.BuildId)'
+        publishLocation: 'pipeline'
+      displayName: 'Publish Pipeline Artifact'
+    - task: SonarCloudPrepare@2
+      inputs:
+        SonarCloud: 'SonarCloud' # The name of the SonarCloud service connection you created
+        organization: 'vetticasystems' # Your SonarCloud organization
+        scannerMode: 'CLI'
+        configMode: 'manual'
+        cliProjectKey: 'VetticaSystems_rm-portal-workspace' # Your SonarCloud project key
+        cliProjectName: 'rm-portal-workspace'
+        cliSources: '.'
+        extraProperties: |
+          sonar.javascript.lcov.reportPaths=coverage/lcov.info
+          sonar.exclusions=**/node_modules/**
+
+    # # - script: |
+    # #     npm test -- --coverage
+    # #   displayName: 'Run tests with coverage'
+
+    - task: PublishCodeCoverageResults@1
+      inputs:
+        codeCoverageTool: 'Cobertura'
+        summaryFileLocation: 'coverage/cobertura-coverage.xml'
+        reportDirectory: 'coverage'
+
+    - task: SonarCloudAnalyze@2
+
+    - task: SonarCloudPublish@2
+      inputs:
+        pollingTimeoutSec: '300'
+
+

@@ -1,0 +1,104 @@
+/*
+.home-div {
+  min-height: 90vh;
+  background: rgb(29,62,82);
+  background: -moz-linear-gradient(90deg, rgba(29,62,82,1) 0%, rgba(68,227,149,1) 20%, rgba(0,212,255,1) 100%);
+  background: -webkit-linear-gradient(90deg, rgba(29,62,82,1) 0%, rgba(68,227,149,1) 20%, rgba(0,212,255,1) 100%);
+  background: linear-gradient(90deg, rgba(29,62,82,1) 0%, rgba(68,227,149,1) 20%, rgba(0,212,255,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#1d3e52",endColorstr="#00d4ff",GradientType=1);
+  
+  display: flex;
+  justify-content: flex-start;
+  align-items: start;
+
+  
+  background-image: url('/assets/portal-bg.svg'), linear-gradient(90deg, rgba(29,62,82,1) 0%, rgba(68,227,149,1) 20%, rgba(0,212,255,1) 100%);
+  //background-repeat: no-repeat;
+  //background-position: center;
+  //background-size: 200px 200px;
+  //background-blend-mode: overlay;
+  //opacity: 0.8;
+}
+*/
+
+.home-div {
+  position: relative;
+  min-height: 95vh;
+  display: flex;
+  justify-content: flex-start;
+  align-items: start;
+  background: linear-gradient(90deg, rgba(29,62,82,1) 0%, rgba(68,227,149,1) 20%, rgba(0,212,255,1) 100%);
+  z-index: 1;
+}
+
+.cards-container {
+  position: relative;
+  z-index: 1;
+}
+
+::ng-deep .home-div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/portal-bg.svg');
+  background-repeat: no-repeat;
+  background-size: 700px 700px;
+  background-position: center;
+  opacity: 0.3;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+  
+  .cards-container {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+  }
+  
+  .card-link {
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 16px;
+  }
+  
+  .card-link:hover {
+    transform: translateY(-5px); /* Slightly lift the card on hover */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Add a shadow */
+  }
+  
+
+  ::ng-deep p-card:hover {
+    background-color: #D1F2EB !important; /* Change background color on hover */
+  }
+  
+  ::ng-deep p-card:hover img {
+    filter: brightness(0.8); /* Brighten the image more on hover */
+  }
+  
+  ::ng-deep p-card:hover p {
+    color: #004D40; /* Slightly darken the text color */
+  }
+  
+::ng-deep .p-card-header img {
+    //width: 100%;
+    border-top-right-radius: 15px;
+    border-top-left-radius: 15px;
+}
+
+::ng-deep .p-card{
+  border-radius: 15px;
+}
+
+
+
+
+

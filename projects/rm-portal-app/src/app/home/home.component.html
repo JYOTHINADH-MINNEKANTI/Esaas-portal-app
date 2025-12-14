@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+<div class="surface-ground px-4 py-5 md:px-6 lg:px-8 home-div">
+  <div class="cards-container">
+
+    <!-- Image Processing Card -->
+    <a [href]="erimUrl" class="card-link">
+      <p-card header="Records Manager" [style]="{ width: '380px', backgroundColor: '#E0F7FA' }">
+        <ng-template pTemplate="header">
+          <img src="assets/rim.png" alt="Image Processing" style="height: 100px;" />
+        </ng-template>
+        <p>
+          Documents Processing, Scanning, and Splitting.
+        </p>
+      </p-card>
+    </a>
+
+    <a [href]="bddUrl" class="card-link">
+      <p-card header="Storage Services" [style]="{ width: '380px', backgroundColor: '#E0F7FA' }">
+        <ng-template pTemplate="header">
+          <img src="assets/idp.png" alt="Executive Archive" style="height: 100px;" />
+        </ng-template>
+        <p>
+          Documents uploading from Hard drive and any electronic media.
+        </p>
+      </p-card>
+    </a>
+
+    <!-- Executive Archive Card 
+    <a [href]="exaUrl" class="card-link">
+      <p-card header="Executive Archive" [style]="{ width: '380px', backgroundColor: '#E0F7FA' }">
+        <ng-template pTemplate="header">
+          <img src="assets/exa.png" alt="Executive Archive" style="height: 100px;" />
+        </ng-template>
+        <p>
+          Documents Management and Archiving System.
+        </p>
+      </p-card>
+    </a> -->
+
+  </div>
+</div>

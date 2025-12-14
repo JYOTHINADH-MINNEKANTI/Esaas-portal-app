@@ -1,0 +1,16 @@
+<div class="card custom-menu-card">
+    <p-menubar styleClass="menu-bar">
+        <ng-template pTemplate="start">
+                <!--<p-tag value="ESAAS" severity="contrast" styleClass="brand-logo"/>-->
+                <i class="pi pi-home" style="font-size: 2rem"></i>
+        </ng-template>
+        <ng-template pTemplate="end">
+                <!--<p-button label="logout" icon="pi pi-sign-out" severity="contrast" size="small"></p-button>-->
+                <p-overlayPanel #op>
+                    <app-user></app-user>
+                </p-overlayPanel>
+                
+                <i class="pi pi-user text-3xl user-icon" (click)="op.toggle($event)"></i>
+        </ng-template>
+    </p-menubar>
+</div>

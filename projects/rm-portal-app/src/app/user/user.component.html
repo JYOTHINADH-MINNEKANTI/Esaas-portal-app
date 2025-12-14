@@ -1,0 +1,25 @@
+<div class="flex flex-column gap-3 w-20rem">
+    <div class="profile-info-container">
+        <!-- Large Profile Icon -->
+        <!--<i class="pi pi-user profile-icon"></i>-->
+       <!--<div class="profile-icon">
+          <p-chip label="User Information" icon="pi pi-user" />
+        </div>-->
+        
+        <!-- User Full Name -->
+        @if(user){
+          <div class="user-item">
+            <p-avatar 
+            label="{{ user?.firstName?.charAt(0)?.toUpperCase() }}{{ user?.lastName?.charAt(0)?.toUpperCase() }}"
+            styleClass="mr-2" 
+            [style]="{ 'background-color': '#dee9fc', color: '#1a2551' }" />
+            <h2 class="profile-name">{{ user?.firstName }} {{ user?.lastName }}</h2>
+          </div>
+          <div class="user-item">
+            <p class="profile-email">{{ user?.email }}</p>
+          </div>
+       
+        <p-button icon="pi pi-sign-out" label="Logout" severity="contrast" size="small" (click)="logout()"/>
+        }
+      </div>
+    </div>

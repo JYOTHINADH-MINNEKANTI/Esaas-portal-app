@@ -1,0 +1,171 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "rm-portal-app": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss",
+          "standalone": false
+        },
+        "@schematics/angular:directive": {
+          "standalone": false
+        },
+        "@schematics/angular:pipe": {
+          "standalone": false
+        }
+      },
+      "root": "projects/rm-portal-app",
+      "sourceRoot": "projects/rm-portal-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/rm-portal-app",
+            "index": "projects/rm-portal-app/src/index.html",
+            "browser": "projects/rm-portal-app/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/rm-portal-app/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/rm-portal-app/public"
+              },
+              "projects/rm-portal-app/src/assets"
+            ],
+            "styles": [
+              "node_modules/primeflex/primeflex.css",
+              "node_modules/primeng/resources/themes/saga-purple/theme.css",
+              "node_modules/primeng/resources/primeng.min.css",
+              "node_modules/primeicons/primeicons.css",
+              "projects/rm-portal-app/src/styles.scss"
+            ],
+            "scripts": [],
+            "server": "projects/rm-portal-app/src/main.server.ts",
+            "prerender": true,
+            "ssr": {
+              "entry": "projects/rm-portal-app/server.ts"
+            }
+          },
+          "configurations": {
+            "local": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/rm-portal-app/src/app/environments/environment.ts",
+                  "with": "projects/rm-portal-app/src/app/environments/environment.local.ts"
+                }
+              ]
+            },
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "2.5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kB",
+                  "maximumError": "4kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/rm-portal-app/src/app/environments/environment.ts",
+                  "with": "projects/rm-portal-app/src/app/environments/environment.dev.ts"
+                }
+              ]
+            },
+            "test": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/rm-portal-app/src/app/environments/environment.ts",
+                  "with": "projects/rm-portal-app/src/app/environments/environment.test.ts"
+                }
+              ]
+            },
+            "uat": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/rm-portal-app/src/app/environments/environment.ts",
+                  "with": "projects/rm-portal-app/src/app/environments/environment.uat.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 5000
+          },
+          "configurations": {
+            "local": {
+              "buildTarget": "rm-portal-app:build:local",
+              "proxyConfig": "projects/rm-portal-app/src/proxy.conf.local.json"
+            },
+            "production": {
+              "buildTarget": "rm-portal-app:build:production"
+            },
+            "development": {
+              "buildTarget": "rm-portal-app:build:development"
+            },
+            "test": {
+              "buildTarget": "rm-portal-app:build:test"
+            },
+            "uat": {
+              "buildTarget": "rm-portal-app:build:uat"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/rm-portal-app/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/rm-portal-app/public"
+              }
+            ],
+            "styles": [
+              "projects/rm-portal-app/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+.profile-info-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+  }
+  
+  .profile-icon {
+    font-size: 1.5rem;
+    color: #007ad9;
+    margin-bottom: 15px;
+  }
+  
+  .profile-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  
+  .profile-role {
+    font-size: 1.5rem;
+    color: gray;
+    text-align: center;
+  }
+  
+/* User name */
+.profile-name {
+  margin: 0;
+  //font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* User email */
+.profile-email {
+  margin: 0.5rem 0;
+  padding-bottom: 5px;
+  font-size: 1rem;
+  color: #888;
+}
+
+.user-item{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
